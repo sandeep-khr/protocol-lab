@@ -1,50 +1,573 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/**
+ * ============================================================================
+ * 🎨 GLOBAL STYLES — Protocol Lab Design System
+ * ============================================================================
+ *
+ * This file is the HEART of our visual design. It defines:
+ * 1. Tailwind CSS v4 import (generates all utility classes)
+ * 2. Custom theme tokens (colors, fonts, shadows, etc.)
+ * 3. Base styles (applied to all elements)
+ * 4. Utility classes for glassmorphism, gradients, and glow effects
+ *
+ *
+ * TAILWIND CSS v4 — THE "CSS-FIRST" APPROACH
+ * ───────────────────────────────────────────
+ * In Tailwind v3, you configured everything in tailwind.config.js (JavaScript).
+ * In Tailwind v4, configuration lives IN your CSS using @theme {} blocks.
+ *
+ * Why is this better?
+ * 1. CSS is the source of truth for design (makes sense!)
+ * 2. No separate config file to maintain
+ * 3. CSS custom properties work everywhere (even in non-Tailwind contexts)
+ * 4. Better IDE support (CSS autocompletion)
+ *
+ *
+ * HOW @theme WORKS
+ * ────────────────
+ * @theme defines design tokens that become both:
+ * - CSS custom properties (--color-primary → usable in any CSS)
+ * - Tailwind utility classes (bg-primary, text-primary, etc.)
+ *
+ * So when you write:
+ *   @theme { --color-primary: #8B5CF6; }
+ *
+ * You can use it as:
+ *   CSS:      color: var(--color-primary);
+ *   Tailwind: <div className="text-primary">
+ *
+ * Both work! ✨
+ */
+
+/* ─────────────────────────────────────────────────────────────────
+   STEP 1: Import Tailwind CSS v4
+   ─────────────────────────────────────────────────────────────────
+   This single import does EVERYTHING:
+   - Generates utility classes (flex, p-4, text-white, etc.)
+   - Adds CSS reset (normalize browser differences)
+   - Enables @theme, @apply, @variant directives
+
+   In Tailwind v3, you needed three directives:
+     @tailwind base;
+     @tailwind components;
+     @tailwind utilities;
+
+   In v4, one import replaces all three. Simpler!
+*/
+@import 'tailwindcss';
+
+/* ─────────────────────────────────────────────────────────────────
+   STEP 2: Define Design Tokens with @theme
+   ─────────────────────────────────────────────────────────────────
+
+   WHAT ARE DESIGN TOKENS?
+   Design tokens are the "atoms" of your design system.
+   They're named values that define colors, spacing, fonts, etc.
+
+   WHY TOKENS INSTEAD OF RAW VALUES?
+   Bad:  background: #0A0A0F;  (What is this color? Who knows!)
+   Good: background: var(--color-background);  (Ah, it's the background!)
+
+   Tokens provide:
+   1. Consistency — Same color everywhere
+   2. Maintainability — Change once, updates everywhere
+   3. Theming — Swap all tokens for light mode easily
+   4. Communication — Designers and devs speak the same language
+*/
+@theme {
+  /* ═══════════════════════════════════════════════════════════
+     COLORS
+     ═══════════════════════════════════════════════════════════
+
+     Our color palette follows the plan's specification:
+     Primary gradient: Purple (#8B5CF6) → Blue (#3B82F6) → Cyan (#06B6D4)
+
+     WHY THESE COLORS?
+     - Purple: Creativity, technology, premium feel
+     - Blue: Trust, stability, professionalism
+     - Cyan: Innovation, energy, freshness
+
+     The gradient conveys "progression" — perfect for a learning platform!
+  */
+
+  /* Backgrounds — Near-black for that premium dark UI feel */
+  --color-background: #0A0A0F;
+  /* Main page background */
+  --color-surface: #12121A;
+  /* Cards, panels — slightly lighter */
+  --color-surface-hover: #1A1A25;
+  /* Hovered cards */
+  --color-surface-active: #22222F;
+  /* Active/selected items */
+
+  /* Primary gradient colors — the "brand" */
+  --color-primary: #8B5CF6;
+  /* Purple — main accent */
+  --color-primary-light: #A78BFA;
+  /* Lighter purple for hover */
+  --color-primary-dark: #7C3AED;
+  /* Darker purple for active */
+
+  --color-secondary: #3B82F6;
+  /* Blue — secondary accent */
+  --color-secondary-light: #60A5FA;
+  /* Lighter blue */
+
+  --color-accent: #06B6D4;
+  /* Cyan — highlights, links */
+  --color-accent-light: #22D3EE;
+  /* Lighter cyan */
+
+  /* Text colors — carefully calibrated for readability on dark BGs */
+  --color-foreground: #E4E4E7;
+  /* Primary text — not pure white (easier on eyes) */
+  --color-muted: #71717A;
+  /* Secondary/helper text */
+  --color-muted-foreground: #A1A1AA;
+  /* Slightly brighter muted */
+
+  /* Semantic colors — convey meaning */
+  --color-success: #10B981;
+  /* Green — connection established, data sent */
+  --color-warning: #F59E0B;
+  /* Amber — timeouts, retransmissions */
+  --color-error: #EF4444;
+  /* Red — packet loss, connection failed */
+  --color-info: #3B82F6;
+  /* Blue — informational */
+
+  /* Border colors */
+  --color-border: #27272A;
+  /* Default borders — subtle */
+  --color-border-hover: #3F3F46;
+  /* Borders on hover */
+
+  /* ═══════════════════════════════════════════════════════════
+     FONTS
+     ═══════════════════════════════════════════════════════════
+
+     Geist Sans — For headings and body text
+     Geist Mono — For code, packet data, terminal output
+
+     These fonts are loaded as local fonts in layout.tsx
+     (next/font/local). The CSS variables are set on <body>.
+  */
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), 'Fira Code', 'Cascadia Code', monospace;
+
+  /* ═══════════════════════════════════════════════════════════
+     BORDER RADIUS
+     ═══════════════════════════════════════════════════════════
+
+     Consistent rounding across all components.
+     Larger radius = more "friendly" feel.
+     We use 0.75rem (12px) as our default — modern and clean.
+  */
+  --radius-sm: 0.375rem;
+  /* 6px — small elements like badges */
+  --radius-md: 0.75rem;
+  /* 12px — cards, buttons */
+  --radius-lg: 1rem;
+  /* 16px — large cards, modals */
+  --radius-xl: 1.5rem;
+  /* 24px — hero sections */
+  --radius-full: 9999px;
+  /* Fully round — avatars, pills */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ─────────────────────────────────────────────────────────────────
+   STEP 3: Base Styles
+   ─────────────────────────────────────────────────────────────────
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+   These styles apply to ALL elements. They set up:
+   - Dark background
+   - Font smoothing (makes text look crisp on all screens)
+   - Box-sizing (makes width/height calculations intuitive)
+   - Smooth scrolling
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-}
+   WHY ANTIALIASED?
+   By default, browsers render text using "subpixel antialiasing"
+   which looks thick on dark backgrounds. Antialiased rendering
+   makes text look thinner and more elegant on dark themes.
+*/
 
-* {
+/* Reset & Base */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  padding: 0;
+  /* Width includes padding+border. MUCH easier to reason about. */
   margin: 0;
+  padding: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+html {
+  color-scheme: dark;
+  /* Tell the browser we're dark mode (affects scrollbars, inputs) */
+  scroll-behavior: smooth;
+  /* Smooth scrolling when clicking anchor links */
 }
 
-.imgDark {
-  display: none;
+body {
+  font-family: var(--font-sans);
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+
+  /* Font smoothing — makes text look crisp on dark backgrounds */
+  -webkit-font-smoothing: antialiased;
+  /* Safari/Chrome */
+  -moz-osx-font-smoothing: grayscale;
+  /* Firefox on macOS */
+
+  /* Prevent horizontal overflow — common issue with animations */
+  overflow-x: hidden;
+  min-height: 100vh;
+  /* Full viewport height minimum */
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* ─────────────────────────────────────────────────────────────────
+   STEP 4: Noise Texture Background
+   ─────────────────────────────────────────────────────────────────
+
+   WHY NOISE TEXTURE?
+   A flat dark background looks boring and "flat".
+   Adding a subtle noise texture creates:
+   - Visual depth (feels more 3D)
+   - Premium feel (like Linear, Vercel, Raycast)
+   - Slight grain that mimics real-world surfaces
+
+   HOW IT WORKS:
+   We use a CSS pseudo-element (::after) to overlay a noise pattern.
+   The noise is generated using an SVG filter (fractalNoise).
+   At 3-5% opacity, it's barely visible but subconsciously adds richness.
+*/
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Click through — don't block interactions */
+  z-index: 9999;
+  /* On top of everything */
+  opacity: 0.03;
+  /* Very subtle — 3% visible */
+
+  /*
+   * SVG NOISE FILTER
+   * This creates a procedural noise pattern using SVG.
+   * feTurbulence generates Perlin noise (random grain pattern).
+   *
+   * Parameters:
+   * - type="fractalNoise": Smooth, organic noise
+   * - baseFrequency="0.65": How "zoomed in" the noise is (higher = finer grain)
+   * - numOctaves="3": Detail layers (more = more complex pattern)
+   * - stitchTiles="stitch": Tiles seamlessly
+   */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   STEP 5: Custom Utility Classes
+   ─────────────────────────────────────────────────────────────────
+
+   These are reusable CSS classes for our design patterns.
+   They represent visual "recipes" that combine multiple properties.
+
+   WHY CUSTOM CLASSES INSTEAD OF JUST TAILWIND?
+   Some effects (like glassmorphism) need many properties together.
+   Writing all of them as Tailwind classes every time is verbose:
+
+   Bad (every component):
+     className="bg-white/5 backdrop-blur-xl border border-white/10 ..."
+
+   Good (one class):
+     className="glass-card"
+
+   The @apply directive lets us use Tailwind utilities inside
+   regular CSS classes — best of both worlds!
+*/
+
+/* ─── GLASSMORPHISM CARD ─── */
+/*
+ * WHAT IS GLASSMORPHISM?
+ * A design trend where elements look like frosted glass.
+ *
+ * Key properties:
+ * 1. Semi-transparent background (bg-white/5 = white at 5% opacity)
+ * 2. Backdrop blur (blurs everything behind the element)
+ * 3. Subtle border (makes the edge visible)
+ *
+ * Used by: Apple, Linear, Vercel, Raycast
+ *
+ * WHY IT WORKS FOR US:
+ * - Creates depth without heavy shadows
+ * - Elements feel like they "float" on the dark background
+ * - Beautiful when protocol animations move behind cards
+ */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transform: translateY(-2px);
+}
+
+/* ─── GRADIENT BORDER ─── */
+.gradient-border {
+  position: relative;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  border-image-source: linear-gradient(135deg,
+      var(--color-primary),
+      var(--color-secondary),
+      var(--color-accent));
+  border-image-slice: 1;
+}
+
+/* ─── GLOW SHADOWS ─── */
+.glow-purple {
+  box-shadow:
+    0 0 20px rgba(139, 92, 246, 0.2),
+    0 0 60px rgba(139, 92, 246, 0.06);
+}
+
+.glow-blue {
+  box-shadow:
+    0 0 20px rgba(59, 130, 246, 0.2),
+    0 0 60px rgba(59, 130, 246, 0.06);
+}
+
+.glow-cyan {
+  box-shadow:
+    0 0 20px rgba(6, 182, 212, 0.2),
+    0 0 60px rgba(6, 182, 212, 0.06);
+}
+
+/* ─── HERO AMBIENT GLOW ─── */
+/*
+ * Radial gradient glow that sits behind the hero section.
+ * Creates dramatic ambient lighting like Linear/Neon use.
+ */
+.hero-glow {
+  position: relative;
+}
+
+.hero-glow::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 500px;
+  background: radial-gradient(ellipse at center,
+      rgba(139, 92, 246, 0.12) 0%,
+      rgba(59, 130, 246, 0.06) 40%,
+      transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── MESH GRADIENT BACKGROUND ─── */
+/*
+ * Multi-point gradient that creates depth.
+ * Used as a page-level background overlay.
+ */
+.mesh-gradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 0%, rgba(6, 182, 212, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(59, 130, 246, 0.03) 0%, transparent 50%);
+}
+
+/* ─── MODULE CARD ─── */
+/*
+ * Premium card style for module listing.
+ * Has colored accent strip on the left and hover glow.
+ */
+.module-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  overflow: hidden;
+}
+
+.module-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg,
+      var(--color-primary),
+      var(--color-secondary));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.module-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.module-card:hover::before {
+  opacity: 1;
+}
+
+/* ─── STATS CARD ─── */
+.stats-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ─── ANIMATED GRADIENT RING ─── */
+/*
+ * A slow-rotating gradient ring used as decoration.
+ */
+@keyframes gradient-rotate {
+  0% {
+    transform: rotate(0deg);
   }
 
-  .imgLight {
-    display: none;
+  100% {
+    transform: rotate(360deg);
   }
-  .imgDark {
-    display: unset;
-  }
+}
+
+.gradient-ring {
+  animation: gradient-rotate 8s linear infinite;
+}
+
+/* ─── GRADIENT TEXT ─── */
+/*
+ * GRADIENT TEXT
+ * Making text have a gradient color is a bit hacky in CSS.
+ *
+ * The trick:
+ * 1. Set background to a gradient
+ * 2. Clip the background to the text shape
+ * 3. Make the text color transparent (so the gradient shows through)
+ *
+ * This is widely supported in modern browsers.
+ */
+.gradient-text {
+  background: linear-gradient(135deg,
+      var(--color-primary),
+      /* Start: Purple */
+      var(--color-secondary),
+      /* Middle: Blue */
+      var(--color-accent)
+      /* End: Cyan */
+    );
+  /* These three properties create the gradient text effect */
+  -webkit-background-clip: text;
+  /* Clip background to text shape */
+  background-clip: text;
+  /* Standard property */
+  -webkit-text-fill-color: transparent;
+  /* Make text transparent so gradient shows */
+}
+
+/* ─── SCROLLBAR STYLING ─── */
+/*
+ * CUSTOM SCROLLBAR
+ * The default browser scrollbar looks out of place in dark UIs.
+ * We style it to match our theme — thin, dark, with a subtle thumb.
+ *
+ * Note: This only works in WebKit browsers (Chrome, Safari, Edge).
+ * Firefox uses scrollbar-color and scrollbar-width instead.
+ */
+::-webkit-scrollbar {
+  width: 6px;
+  /* Thin scrollbar — less visual noise */
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  /* Track is invisible */
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  /* Subtle white thumb */
+  border-radius: var(--radius-full);
+  /* Fully rounded */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+  /* More visible on hover */
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  /* Firefox thin scrollbar */
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  /* thumb track */
+}
+
+/* ─── SELECTION HIGHLIGHTING ─── */
+/*
+ * When users select text, use our brand color instead of
+ * the default blue highlight. Small touch, big polish!
+ */
+::selection {
+  background-color: rgba(139, 92, 246, 0.3);
+  /* Purple at 30% */
+  color: var(--color-foreground);
+}
+
+/* ─── FOCUS VISIBLE ─── */
+/*
+ * ACCESSIBILITY: FOCUS STYLING
+ *
+ * When users navigate with keyboard (Tab key), focused elements
+ * need a visible indicator. We use a purple ring to match our theme.
+ *
+ * :focus-visible (not :focus) only shows the ring for keyboard
+ * navigation, not mouse clicks. Better UX!
+ */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
