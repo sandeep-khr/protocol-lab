@@ -94,13 +94,13 @@ import type { Packet } from '@repo/types'
  *
  *   CLIENT                              SERVER
  *      │                                   │
- *      │ ─────── SYN (seq=100) ─────────▶ │  "Hey, I want to connect!"
+ *      │ ─────── SYN (seq=100) ─────────▶  │  "Hey, I want to connect!"
  *      │                                   │
  *      │ ◀─── SYN-ACK (seq=300,ack=101) ── │  "OK! I acknowledge your request."
  *      │                                   │
  *      │ ─────── ACK (ack=301) ──────────▶ │  "Got it! We're connected!"
  *      │                                   │
- *      │         CONNECTION ESTABLISHED     │
+ *      │         CONNECTION ESTABLISHED    │
  *      │                                   │
  *
  * WHY 3-WAY HANDSHAKE?
@@ -113,24 +113,24 @@ import type { Packet } from '@repo/types'
  * ─────────────────
  *
  * ┌─────────┐
- * │ CLOSED  │ ◀─────────────────────────────────────────┐
- * └────┬────┘                                           │
- *      │ CONNECT event                                  │
- *      │ (send SYN)                                     │
- *      ▼                                                │
- * ┌──────────┐                                          │
- * │ SYN_SENT │                                          │
- * └────┬─────┘                                          │
- *      │ Receive SYN-ACK                                │
- *      │ (send ACK)                                     │
- *      ▼                                                │
- * ┌─────────────┐                                       │
+ * │ CLOSED  │ ◀────────────────────────────────────────┐
+ * └────┬────┘                                          │
+ *      │ CONNECT event                                 │
+ *      │ (send SYN)                                    │
+ *      ▼                                               │
+ * ┌──────────┐                                         │
+ * │ SYN_SENT │                                         │
+ * └────┬─────┘                                         │
+ *      │ Receive SYN-ACK                               │
+ *      │ (send ACK)                                    │
+ *      ▼                                               │
+ * ┌─────────────┐                                      │
  * │ ESTABLISHED │ ◀── Data transfer happens here ───   │
- * └─────┬───────┘                                       │
- *       │ DISCONNECT event                              │
- *       │ (send FIN)                                    │
- *       ▼                                               │
- * ┌──────────┐                                          │
+ * └─────┬───────┘                                      │
+ *       │ DISCONNECT event                             │
+ *       │ (send FIN)                                   │
+ *       ▼                                              │
+ * ┌──────────┐                                         │
  * │ FIN_WAIT │  ───────────────────────────────────────┘
  * └──────────┘        (after receiving ACK)
  */

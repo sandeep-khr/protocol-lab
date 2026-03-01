@@ -12,13 +12,13 @@
 
 This is a **learning project** where we build an interactive platform to understand network protocols (like how your browser talks to websites). 
 
-**But the goal isn't just to build it — it's to LEARN while building it!**
+**The goal isn't just to build it, it's to LEARN while building it!**
 
 Every tool, every file, every concept is documented so you understand:
-- 📖 **What it does** — Core functionality
-- 🤔 **Why we use it** — Problem it solves
-- 🔧 **How it works** — Key concepts
-- 🆚 **Alternatives** — What else could we use
+- **What it does** — Core functionality
+- **Why we use it** — Problem it solves
+- **How it works** — Key concepts
+- **Alternatives** — What else could we use
 
 ---
 
@@ -38,11 +38,11 @@ Instead of having 5 separate folders/projects on your computer, we have ONE fold
 ### The Folder Structure
 
 ```
-protocol-lab/                    👈 THE ROOT - Everything lives here
+protocol-lab/                    THE ROOT - Everything lives here
 │
-├── 📦 apps/                     👈 APPLICATIONS (things users interact with)
+├── 📦 apps/                     APPLICATIONS (things users interact with)
 │   │
-│   ├── 📱 web/                  👈 THE WEBSITE (what you see in browser)
+│   ├── 📱 web/                  THE WEBSITE (what you see in browser)
 │   │   ├── app/                 # Pages of the website
 │   │   │   ├── layout.tsx       # The "frame" around every page (header, footer)
 │   │   │   ├── page.tsx         # The home page (what you see at localhost:3000)
@@ -53,38 +53,38 @@ protocol-lab/                    👈 THE ROOT - Everything lives here
 │   │   ├── package.json         # Lists what this app needs to run
 │   │   └── tsconfig.json        # TypeScript settings
 │   │
-│   └── 🖥️ server/               👈 THE API (backend that powers the website)
+│   └── 🖥️ server/               THE API (Backend)
 │       ├── src/
 │       │   └── index.ts         # Entry point - where the server starts
 │       ├── package.json         # Lists what this app needs
 │       └── tsconfig.json        # TypeScript settings
 │
-├── 📚 packages/                 👈 SHARED CODE (used by multiple apps)
+├── 📚 packages/                 SHARED CODE (used by multiple apps)
 │   │
-│   ├── 🎨 ui/                   👈 Shared UI components
+│   ├── 🎨 ui/                   Shared UI components
 │   │   └── src/                 # Button, Card, etc. used by both apps
 │   │
-│   ├── 🔄 protocols/            👈 Protocol simulation logic
+│   ├── 🔄 protocols/            Protocol simulation logic
 │   │   └── src/
 │   │       └── index.ts         # State machines for TCP, TLS, etc.
 │   │
-│   ├── 📋 types/                👈 Shared data definitions
+│   ├── 📋 types/                Shared data definitions
 │   │   └── src/
 │   │       └── index.ts         # "What does a Packet look like?"
 │   │
-│   ├── ⚙️ config/               👈 Shared configuration
+│   ├── ⚙️ config/               Shared configuration
 │   │   └── biome.json           # Linting/formatting rules
 │   │
-│   └── 📝 typescript-config/    👈 Shared TypeScript settings
+│   └── 📝 typescript-config/    Shared TypeScript settings
 │       └── base.json            # Common compiler options
 │
 ├── 📄 Configuration Files (ROOT LEVEL)
 │   │
-│   ├── package.json             # 👈 ROOT package.json (manages the whole monorepo)
-│   ├── pnpm-workspace.yaml      # 👈 Tells pnpm which folders are "packages"
-│   ├── turbo.json               # 👈 Turborepo config (how to build/run things)
-│   ├── biome.json               # 👈 Code style rules (formatting, linting)
-│   └── README.md                # 👈 You are here! 📍
+│   ├── package.json             # ROOT package.json (manages the whole monorepo)
+│   ├── pnpm-workspace.yaml      # Tells pnpm which folders are "packages"
+│   ├── turbo.json               # Turborepo config (how to build/run things)
+│   ├── biome.json               # Code style rules (formatting, linting)
+│   └── README.md                # You are here! 📍
 │
 └── 📂 Generated Folders (DON'T EDIT THESE)
     ├── node_modules/            # Downloaded dependencies (auto-generated)
@@ -114,9 +114,9 @@ protocol-lab/                    👈 THE ROOT - Everything lives here
   "name": "protocol-lab",       // Project name
   "private": true,              // Don't publish to npm (this is our project)
   "scripts": {
-    "dev": "turbo run dev",     // 👈 Runs ALL apps in development mode
-    "build": "turbo run build", // 👈 Builds ALL apps for production
-    "lint": "biome check ."     // 👈 Checks code style
+    "dev": "turbo run dev",     // Runs ALL apps in development mode
+    "build": "turbo run build", // Builds ALL apps for production
+    "lint": "biome check ."     // Checks code style
   }
 }
 ```
@@ -134,7 +134,7 @@ packages:
 ```
 
 **What does this do?**
-- Tells pnpm "hey, these folders are all part of the same project"
+- Tells pnpm "these folders are all part of the same project"
 - Allows packages to import from each other with `workspace:*`
 
 #### `turbo.json`
@@ -212,7 +212,7 @@ pnpm install
 ```
 
 **What is a symlink?**
-Think of it like a shortcut on your desktop. Instead of copying the same file 10 times, we have 10 shortcuts pointing to one file.
+It's like a shortcut on your desktop. Instead of copying the same file 10 times, we have 10 shortcuts pointing to one file.
 
 #### **Turborepo** — Monorepo Orchestrator
 | Question | Answer |
@@ -241,7 +241,7 @@ pnpm build  # Does everything, in the right order, skipping unchanged!
 |----------|--------|
 | **What is React?** | A library for building user interfaces with components |
 | **What is Next.js?** | A framework built ON TOP of React, adds routing, SSR, etc. |
-| **What's the difference?** | React = building blocks, Next.js = full house blueprint |
+| **What's the difference?** | React = building blocks, Next.js = blueprint |
 | **What's App Router?** | File-based routing — files become URLs automatically |
 
 ```
@@ -438,11 +438,6 @@ pnpm dev
 ---
 
 ## 📖 Learning Resources
-
-### Start Here (Beginner)
-- [JavaScript.info](https://javascript.info/) — Learn JavaScript from scratch
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/) — Official TypeScript guide
-- [React Tutorial](https://react.dev/learn) — Official React tutorial
 
 ### Our Tech Stack
 - [Bun Documentation](https://bun.sh/docs) — Learn Bun
